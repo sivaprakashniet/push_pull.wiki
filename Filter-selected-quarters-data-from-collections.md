@@ -8,7 +8,7 @@
 
 > Lets assume **totalMonths** JSON has financial year data(4 quarter)
 
-```
+```javascript
 var totalMonths = [{
         "month": 1,
         "age": 36,
@@ -73,24 +73,24 @@ var totalMonths = [{
 ```
 
 > Selected quarters **selectedQtrs** //[0,1,2,3] lets consider quarters starts from 0.
-```
+```javascript
 var selectedQtrs = [0, 3]
 ``` 
 
 
 > Total months **totalMonths**
-```
+```javascript
 var totalMonths = _.chunk(_.range(0, 12), 3)
 ```
 
 > Filter months for selected quarters from total months
-```
+```javascript
 var filtered_months = _.reduce(_.map(selectedQtrs, (item) => totalMonths[item]), function(flattened, other) {`
     `return flattened.concat(other);`
 `}, []);
 ```
 > Finally filter data from collection 
-```
+```javascript
 _.map(filtered_months, (item) => totalMonths[item])
 ```
 
